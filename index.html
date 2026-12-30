@@ -135,7 +135,7 @@ details{margin-top:24px;background:var(--soft);border-radius:16px;padding:6px 18
 #speak{background:var(--card);border-radius:20px;padding:8px 14px;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:900;font-size:19px;min-height:76px}#speak svg{width:46px;height:46px;flex:none}#pic{font-size:46px;line-height:1.1}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.acts .alt{min-height:54px;padding:6px}#next{grid-column:1/-1;min-height:68px}
 .shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
-.pay{position:absolute;left:50%;top:32%;transform:translateX(-50%);display:grid;justify-items:center;gap:2px;font-size:36px;font-weight:900;line-height:1.2;background:var(--card);border-radius:28px;padding:12px 28px;box-shadow:0 0 0 5px #f0a81c;animation:py 2.6s forwards;pointer-events:none;white-space:nowrap}.pay svg{width:190px}.pay b{font-size:24px}@keyframes py{0%{opacity:0;top:44%}12%,82%{opacity:1;top:30%}to{opacity:0;top:20%}}
+.pay{width:max-content;position:absolute;left:50%;top:26%;transform:translateX(-50%);display:grid;justify-items:center;gap:2px;font-size:36px;font-weight:900;line-height:1.2;background:var(--card);border-radius:28px;padding:12px 28px;box-shadow:0 0 0 5px #f0a81c;animation:py .35s;pointer-events:none;white-space:nowrap}.pay small{font-size:20px;background:var(--soft);border-radius:99px;padding:2px 14px;margin-top:4px}.pay small.up{background:var(--leaf);color:#fff}.pay em{font-style:normal;font-size:15px;min-height:1.4em;opacity:.75}.pay .on{animation:st .4s backwards;transform-box:fill-box;transform-origin:center}@keyframes st{0%{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.5)}}.pay.bye{animation:by .25s forwards}@keyframes by{to{transform:translateX(-50%) scale(.3);opacity:0}}#msg svg{width:120px;margin:auto}.pay svg{width:190px}.pay b{font-size:24px}@keyframes py{0%{opacity:0;top:44%}}
 #dl .s{width:62px!important}.k.gold{background:#ffe27a}
 @media(max-aspect-ratio:1/1){#write{grid-template-columns:minmax(0,1fr);justify-items:center;gap:10px}.paper{width:min(100vw - 32px,100dvh - 350px);order:2}.pan{display:contents}.pan .hd,.acts,.mid{width:100%;max-width:680px}.mid{display:grid;grid-template-columns:110px 1fr;gap:8px}.mid #helper{height:120px;grid-row:1/3}.mid #helper svg{height:120px}#msg{min-height:52px;font-size:18px;padding:4px 10px}#speak{min-height:58px;padding:2px 10px}#pic{font-size:36px}#speak svg{width:36px;height:36px}.acts{order:3}}
 @media(min-aspect-ratio:1/1){.mid{display:grid;gap:10px}}
@@ -144,7 +144,7 @@ details{margin-top:24px;background:var(--soft);border-radius:16px;padding:6px 18
 .show{display:flex;align-items:end;justify-content:center;gap:12px}.show svg{height:min(44dvh,360px);max-width:80vw}.show.two svg{max-width:42vw}.show.two svg:first-child{height:min(28dvh,220px)}
 .show.pop svg:last-child{animation:pop .7s}@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.12)}}
 #dl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}#dl span{background:var(--card);border-radius:14px;padding:10px 14px 6px;font:600 40px/1 "Klee One","Klee",sans-serif;display:grid;justify-items:center;gap:4px}#dl svg{width:24px}
-.who2{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:16px;width:min(620px,92vw)}.who2 button{background:var(--card);border-radius:28px;padding:16px 10px;display:grid;justify-items:center;align-content:center;gap:6px;font-weight:900;font-size:24px;min-height:250px}.who2 svg{width:min(180px,34vw)}.who2 .plus{font-size:84px;line-height:1;color:var(--btn)}#newName{max-width:320px;font-size:26px;text-align:center;min-height:60px}
+.who2{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:16px;width:min(620px,92vw)}.who2>div{display:grid;gap:10px}.who2 .ren{min-height:48px;font-size:17px;border-radius:16px;padding:8px;background:#ffe3ae}.who2 button:not(.ren){background:var(--card);border-radius:28px;padding:16px 10px;display:grid;justify-items:center;align-content:center;gap:6px;font-weight:900;font-size:24px;min-height:250px}.who2 .ren{font-weight:900}.who2 svg{width:min(180px,34vw)}.who2 .plus{font-size:84px;line-height:1;color:var(--btn)}#newName{max-width:320px;font-size:26px;text-align:center;min-height:60px}
 .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.btns .alt{font-size:20px;padding:12px 22px;background:var(--card)}
 </style>
 <main id="write" hidden>
@@ -375,10 +375,11 @@ function askWho(){hush();overlay('<h2>だれが あそぶ？</h2><div class="who
  SLOTS.forEach((_,i)=>{const o=peek(i),b=document.createElement('button');
   if(o){const f=FANTASY.some(x=>x.id===o.breed),lv=STAGES.filter(g=>(o.exp||0)>=g.min).length;b.innerHTML=lionSvg({st:f?7:lv,b:byId(o.breed),mood:'happy',acc:o.acc,face:true})+'<span></span><span class="yen" style="font-size:18px"></span>';b.children[1].textContent=o.player||(i+1)+'ばん';b.children[2].textContent=(o.coins||0).toLocaleString();b.onclick=()=>{use(i);$('over').hidden=true;go('room')}}
   else{b.innerHTML='<span class="plus">＋</span><span>あたらしく<br>はじめる</span>';b.onclick=()=>askName(i)}
-  w.append(b)})}
-function askName(i){overlay(`<h2>なまえを おしえてね</h2><input id="newName" maxlength="6" autocomplete="off" aria-label="なまえ"><p style="font-size:17px">6もじまで。あとから かえられるよ。</p><div class="btns"><button class="big" id="nOk">はじめる</button><button class="alt" id="nNo">もどる</button></div>`);
- const ok=()=>{const v=$('newName').value.trim();use(i);S.player=v;$('sPlayer').value=v;save();$('over').hidden=true;go('room')};
- $('nOk').onclick=ok;$('newName').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)ok()};$('nNo').onclick=askWho;$('newName').focus()}
+  const d=document.createElement('div');d.append(b);if(o){const n=document.createElement('button');n.className='ren';n.textContent='なまえを かえる';n.onclick=()=>askName(i,o.player||'');d.append(n)}w.append(d)})}
+// old があるときは 名前だけを変える（遊ぶ人は切りかえない）
+function askName(i,old){overlay(`<h2>${old==null?'なまえを おしえてね':'あたらしい なまえは？'}</h2><input id="newName" maxlength="6" autocomplete="off" aria-label="なまえ"><p style="font-size:17px">6もじまで。あとから かえられるよ。</p><div class="btns"><button class="big" id="nOk">${old==null?'はじめる':'けってい'}</button><button class="alt" id="nNo">もどる</button></div>`);
+ const ok=()=>{const v=$('newName').value.trim();if(old!=null){if(i===slot){S.player=v;$('sPlayer').value=v;save();draw()}else{const o=peek(i);o.player=v;try{localStorage.setItem(SLOTS[i],JSON.stringify(o))}catch{}}return askWho()}use(i);S.player=v;$('sPlayer').value=v;save();$('over').hidden=true;go('room')};
+ $('newName').value=old||'';$('nOk').onclick=ok;$('newName').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)ok()};$('nNo').onclick=askWho;$('newName').focus()}
 $('who').onclick=askWho;
 $('over').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;$('over').hidden=true;b.dataset.x==='again'?begin(pickList()):go(b.dataset.x)};
 function hatch(){const left=FANTASY.filter(f=>!S.fan.includes(f.id)),bag=left.flatMap(f=>Array(6-f.star).fill(f)),f=bag[Math.random()*bag.length|0];S.egg=null;S.fan.push(f.id);if(S.mates.length<2)S.mates.push(f.id);save();
@@ -447,7 +448,7 @@ function match(us,ms,fit){let U=us.flat(),V=ms.flat();
  let d=0;us.forEach((u,i)=>{const v=ms[i],near=(p,Q)=>Math.min(...Q.map(q=>dist(p,q))),avg=(P,Q)=>P.reduce((t,p)=>t+near(p,Q),0)/P.length;d+=(avg(u,v)+avg(v,u))/2});
  return Math.round(Math.max(0,Math.min(100,100-Math.max(0,d/us.length-.5)*(fit?20:22))))}
 const starsOf=n=>n>=85?3:n>=65?2:1, STARPAY=[0,0,20,50];
-const starRow=n=>`<svg viewBox="0 0 96 32" aria-label="ほし ${n}こ">${[0,1,2].map(i=>`<path d="${starPath(16+i*32,17,15)}" fill="${i<n?'#ffc928':'#ead6b4'}" stroke="${i<n?'#c9820f':'#cdb68f'}" stroke-width="2" stroke-linejoin="round"/>`).join('')}</svg>`;
+const starRow=(n,pop)=>`<svg viewBox="0 0 96 32" aria-label="ほし ${n}こ">${[0,1,2].map(i=>`<path d="${starPath(16+i*32,17,15)}" fill="${i<n&&!pop?'#ffc928':'#ead6b4'}" stroke="${i<n&&!pop?'#c9820f':'#cdb68f'}" stroke-width="2" stroke-linejoin="round"/>${pop&&i<n?`<path class="on" style="animation-delay:${.4+i*.45}s" d="${starPath(16+i*32,17,15)}" fill="#ffc928" stroke="#c9820f" stroke-width="2" stroke-linejoin="round"/>`:''}`).join('')}</svg>`;
 function finish(l){let L=0;for(let i=1;i<l.p.length;i++)L+=dist(l.p[i],l.p[i-1]);if(L<3){l.el.remove();return}
  const r=judge(l.p,step);
  if(r==='ok'){mine.push(resample(l.p).p);const neat=S.mode==='trace'&&match([mine[step]],[M[step].p])>=85;if(S.mode==='trace'){l.el.remove();brush(step,INK,$('gInk'))}step++;miss=0;hush();if(step<M.length){msg(neat?'ぴったり！ つぎの せん':'いいね！ つぎの せん','happy');hint()}else win();return}
@@ -455,15 +456,23 @@ function finish(l){let L=0;for(let i=1;i<l.p.length;i++)L+=dist(l.p[i],l.p[i-1])
  msg({order:'かきじゅんが ちがうよ',rev:'はんたいの ほうから かこう',again:'もういちど かいてみよう'}[r],'surprise');say(r);hint()}
 function win(){over=true;$('gHint').replaceChildren();const hear=S.mode==='hear',best=hear&&!help?2:1;S.p[c]=Math.max(S.p[c]||0,best);
  const d=new Date().toLocaleDateString('sv');if(S.day.d!==d)S.day={d,c:{}};const k=S.day.c[c]=(S.day.c[c]||0)+1;
- const pc=match(mine,M.map(m=>m.p),hear),sn=starsOf(pc),fl=best>1||sn>2;S.best[c]=Math.max(S.best[c]||0,pc);
+ const pc=match(mine,M.map(m=>m.p),hear),sn=starsOf(pc),fl=best>1||sn>2,prev=S.best[c];S.best[c]=Math.max(prev||0,pc);
  let y=k>5?5:(hear?50:30)+(bad?0:10)+STARPAY[sn],w='';if(c===S.wish){y+=60;w='おねがい かなった！ ';newWish()}
  S.coins+=y;earned+=y;if(S.egg)S.egg.n=Math.min(EGG,S.egg.n+1);res.push([c,sn]);save();
  if(!hear)mine.forEach(q=>line('M'+q.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'),'#ffb01f',1.6,$('gTop')));
  if(hear)el('path',{d:C[c].g,fill:'none',stroke:'#f08a24','stroke-width':1.1},$('gTop'));
  const g=el('g',{transform:'translate(76 76) scale(.31)'},$('gTop'));g.innerHTML=(fl?flower(5):'<circle cx="50" cy="50" r="38" fill="none" stroke="#d9302c" stroke-width="7"/>').replace(/<\/?svg[^>]*>/g,'');if(!calm)g.querySelectorAll('path,circle').forEach(p=>drawOn(p,900));
- const f=document.createElement('div');f.className='pay';f.innerHTML=`${starRow(sn)}<b>ぴったり ${pc}%</b><span class="yen">+${y}</span>`;$('paper').append(f);setTimeout(()=>f.remove(),2600);coin();if(sn>2)setTimeout(fanfare,1500);
- msg(w+['','かけたね！ もっと ていねいに かくと ほしが ふえるよ','じょうず！ あと すこしで ほし 3つ','すごい！ おてほんに ぴったり！'][sn],'happy');say(fl?'good':'well',c);
- $('demo').hidden=$('redo').hidden=true;$('next').hidden=false;$('next').textContent=at+1<list.length?'つぎへ':'おしまい'}
+ // 星を1つずつ出し、触るまで真ん中に残す。触ったら、星と%をライオンの下へ移す
+ const f=document.createElement('div'),cmp=prev==null?'はじめての きろく！':pc>prev?`まえは ${prev}% → いま ${pc}%！`:pc===prev?`さいこう きろくと おなじ ${pc}%！`:`さいこう きろくは ${prev}%`,me=c;
+ f.className='pay';f.innerHTML=`${starRow(sn,true)}<b>ぴったり ${pc}%</b><small class="${prev!=null&&pc>prev?'up':''}">${cmp}</small><span class="yen">+${y}</span><em></em>`;$('paper').append(f);
+ msg(w+['','かけたね！ もっと ていねいに かくと ほしが ふえるよ','じょうず！ あと すこしで ほし 3つ','すごい！ おてほんに ぴったり！'][sn],'happy');
+ $('demo').hidden=$('redo').hidden=true;
+ tone([523,659,1047].slice(0,sn).map((h,i)=>[h,.45+i*.45,.35]));
+ setTimeout(()=>{if(!f.isConnected||$('write').hidden)return;
+  sn>2?fanfare():coin();say(fl?'good':'well',me);f.querySelector('em').textContent='さわると きえるよ';
+  $('next').hidden=false;$('next').textContent=at+1<list.length?'つぎへ':'おしまい';
+  const bye=()=>{removeEventListener('pointerdown',bye,true);if(!f.isConnected||f.classList.contains('bye'))return;f.classList.add('bye');setTimeout(()=>f.remove(),250);if(over)$('msg').innerHTML=`<div>${starRow(sn)}ぴったり ${pc}%<br><span style="font-size:16px">${cmp}</span></div>`};
+  addEventListener('pointerdown',bye,true)},500+sn*450)}
 $('next').onclick=()=>{if(++at<list.length)return load();stopAnim();const bonus=list.length>=3?50:0;S.coins+=bonus;S.hunger=Math.max(10,S.hunger-Math.max(3,list.length*2));save();
  if(S.egg&&S.egg.n>=EGG)return hatch();
  overlay(`<h2>おしごと おつかれさま！</h2><div class="show"><div class="face">${look('happy',{face:true})}</div></div><p class="yen" style="font-size:44px">+${earned+bonus}</p><div id="dl">${[...new Map(res)].map(([k,b])=>`<span>${k}${starRow(b).replace('<svg','<svg class="s"')}</span>`).join('')}</div>${S.egg?`<p>タマゴ あと ${EGG-S.egg.n}もじ</p>`:''}<div class="btns"><button class="big" data-x="room">おへやへ</button><button class="alt" data-x="shop">おみせへ</button><button class="alt" data-x="again">もっと かく</button></div>`);say('end')};
